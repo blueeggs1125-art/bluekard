@@ -5,45 +5,202 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FUCK1939</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-body{min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;}
-.img-container{width:100%;height:auto;position:relative;}
+
+body{
+    min-height:100vh;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.img-container{
+    width:100%;
+    height:auto;
+    position:relative;
+}
 
 @media(min-width:768px){
-.img-container{height:100vh;background:url('1939.jpg') no-repeat center center;background-size:cover;}
-.mobile-img{display:none;}
+    .img-container{
+        height:100vh;
+        background:url('1939.jpg') no-repeat center center;
+        background-size:cover;
+    }
+    .mobile-img{display:none;}
 }
 
 @media(max-width:767px){
-.mobile-img{width:100%;height:auto;display:block;object-fit:contain;}
+    .mobile-img{
+        width:100%;
+        height:auto;
+        display:block;
+        object-fit:contain;
+    }
 }
 
-.control-area{width:100%;display:flex;flex-direction:column;align-items:center;padding:20px 0;gap:15px;}
+.control-area{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:20px 0;
+    gap:15px;
+}
 
-.guide-text{font-size:18px;color:#333;margin-bottom:10px;text-align:center;line-height:1.5;}
-.btn-group{display:flex;gap:10px;z-index:10;}
-.btn{padding:10px 20px;font-size:16px;cursor:pointer;background-color:#007bff;color:white;border:none;border-radius:4px;transition:background-color 0.3s;}
-.btn:hover{background-color:#0056b3;}
+.guide-text{
+    font-size:18px;
+    color:#333;
+    margin-bottom:10px;
+    text-align:center;
+    line-height:1.5;
+}
 
-.text-display{font-size:24px;color:red;font-weight:bold;display:none;text-align:center;z-index:10;}
+.btn-group{
+    display:flex;
+    gap:10px;
+    z-index:10;
+}
 
-.footer-text{font-size:12px;color:#666;margin-top:15px;text-align:center;}
-.footer-text a{color:#007bff;text-decoration:none;}
-.footer-text a:hover{text-decoration:underline;}
+.btn{
+    padding:10px 20px;
+    font-size:16px;
+    cursor:pointer;
+    background-color:#007bff;
+    color:white;
+    border:none;
+    border-radius:4px;
+    transition:background-color 0.3s;
+}
 
-.video-container{position:absolute;top:0;left:0;width:100%;height:100%;z-index:5;display:none;}
-.video-container video{width:100%;height:100%;object-fit:cover;outline:none;}
+.btn:hover{
+    background-color:#0056b3;
+}
 
-/* 结局文字描述 */
+.btn:disabled{
+    background-color:#999;
+    cursor:not-allowed;
+    opacity:0.7;
+}
+
+.text-display{
+    font-size:24px;
+    color:red;
+    font-weight:bold;
+    display:none;
+    text-align:center;
+    z-index:10;
+}
+
 .ending-description{
-font-size:15px;
-color:#333;
-text-align:center;
-line-height:1.6;
-max-width:90%;
-margin-top:10px;
-display:none;
+    font-size:15px;
+    color:#333;
+    text-align:center;
+    line-height:1.6;
+    max-width:90%;
+    margin-top:10px;
+    display:none;
+}
+
+.footer-text{
+    font-size:12px;
+    color:#666;
+    margin-top:15px;
+    text-align:center;
+}
+
+.footer-text a{
+    color:#007bff;
+    text-decoration:none;
+}
+
+.footer-text a:hover{
+    text-decoration:underline;
+}
+
+.video-container{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:5;
+    display:none;
+}
+
+.video-container video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    outline:none;
+}
+
+.statistics{
+    width:90%;
+    max-width:450px;
+    margin-top:20px;
+    padding:18px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    color:#333;
+}
+
+.statistics h3{
+    text-align:center;
+    font-size:19px;
+    margin-bottom:15px;
+}
+
+.stat-total{
+    text-align:center;
+    font-size:16px;
+    margin-bottom:15px;
+}
+
+.stat-item{
+    margin-bottom:15px;
+}
+
+.stat-label{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    margin-bottom:7px;
+}
+
+.stat-bar{
+    width:100%;
+    height:9px;
+    background:#eee;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.stat-fill{
+    height:100%;
+    width:0%;
+    border-radius:10px;
+    transition:width 0.4s;
+}
+
+.freedom-fill{background:#16a34a;}
+.sin-fill{background:#dc2626;}
+.revenge-fill{background:#2563eb;}
+
+.stat-status{
+    text-align:center;
+    color:#888;
+    font-size:12px;
+    margin-top:15px;
+}
+
+.vote-status{
+    text-align:center;
+    font-size:14px;
+    margin-top:12px;
+    line-height:1.6;
 }
 </style>
 </head>
@@ -51,52 +208,172 @@ display:none;
 <body>
 
 <div class="img-container" id="imgContainer">
-<img src="1939.jpg" alt="背景图" class="mobile-img">
-
-<div class="video-container" id="videoContainer">
-<video id="videoPlayer" playsinline webkit-playsinline></video>
-</div>
+    <img src="1939.jpg" alt="背景图" class="mobile-img">
+    <div class="video-container" id="videoContainer">
+        <video id="videoPlayer" playsinline webkit-playsinline></video>
+    </div>
 </div>
 
 <div class="control-area">
 
-<div class="guide-text">冰岛人和无辜路人被绑到铁路上了，你选择救谁？</div>
+    <div class="guide-text">
+        冰岛人和无辜路人被绑到铁路上了，你选择救谁？
+    </div>
 
-<div class="btn-group">
-<button class="btn" id="btn1939">碾死冰岛人</button>
-<button class="btn" id="btnSLR">碾死无辜路人</button>
+    <div class="btn-group">
+        <button class="btn" id="btn1939">碾死冰岛人</button>
+        <button class="btn" id="btnSLR">碾死无辜路人</button>
+    </div>
+
+    <div class="text-display" id="textDisplay"></div>
+    <div class="ending-description" id="endingDescription"></div>
+
+    <div class="statistics">
+        <h3>FUCK1939 结局统计</h3>
+
+        <div class="stat-total">
+            总投票人数：
+            <strong id="totalCount">0</strong>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-label">
+                <span>脱离苦海</span>
+                <span>
+                    <strong id="freedomCount">0</strong> 票
+                    (<span id="freedomPercent">0</span>%)
+                </span>
+            </div>
+            <div class="stat-bar">
+                <div class="stat-fill freedom-fill" id="freedomBar"></div>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-label">
+                <span>罪恶滔天</span>
+                <span>
+                    <strong id="sinCount">0</strong> 票
+                    (<span id="sinPercent">0</span>%)
+                </span>
+            </div>
+            <div class="stat-bar">
+                <div class="stat-fill sin-fill" id="sinBar"></div>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-label">
+                <span>来日再会</span>
+                <span>
+                    <strong id="revengeCount">0</strong> 票
+                    (<span id="revengePercent">0</span>%)
+                </span>
+            </div>
+            <div class="stat-bar">
+                <div class="stat-fill revenge-fill" id="revengeBar"></div>
+            </div>
+        </div>
+
+        <div class="vote-status" id="voteStatus"></div>
+        <div class="stat-status" id="statStatus">正在加载统计数据...</div>
+    </div>
+
+    <div class="footer-text">
+        本页面未公开，你可能要通过直连进入
+        <a href="https://www.fk1939.cn" target="_blank">主页面</a>
+    </div>
+
 </div>
 
-<div class="text-display" id="textDisplay"></div>
-
-<div class="ending-description" id="endingDescription"></div>
-
-<div class="footer-text">2026.02.16 本页面未公开，你可能要通过直连进入 <a href="https://www.fk1939.cn" target="_blank">主页面</a></div>
-
-</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+const SUPABASE_URL = 'https://fyimdcysosuhwguizroi.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_hOSkyDqH5Jf_0_dGElWzyA_gz4wHUYk';
+
+const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
 const btn1939 = document.getElementById('btn1939');
 const btnSLR = document.getElementById('btnSLR');
+
 const textDisplay = document.getElementById('textDisplay');
 const endingDescription = document.getElementById('endingDescription');
+
 const videoContainer = document.getElementById('videoContainer');
 const videoPlayer = document.getElementById('videoPlayer');
+
 const imgContainer = document.getElementById('imgContainer');
 const mobileImg = document.querySelector('.mobile-img');
 
+const totalCount = document.getElementById('totalCount');
+
+const freedomCount = document.getElementById('freedomCount');
+const sinCount = document.getElementById('sinCount');
+const revengeCount = document.getElementById('revengeCount');
+
+const freedomPercent = document.getElementById('freedomPercent');
+const sinPercent = document.getElementById('sinPercent');
+const revengePercent = document.getElementById('revengePercent');
+
+const freedomBar = document.getElementById('freedomBar');
+const sinBar = document.getElementById('sinBar');
+const revengeBar = document.getElementById('revengeBar');
+
+const voteStatus = document.getElementById('voteStatus');
+const statStatus = document.getElementById('statStatus');
+
 let imgClickCount = 0;
 const imgNeedClick = 3;
+let voteInProgress = false;
+
+const VOTER_KEY = 'fk1939_voter_id';
+const VOTED_KEY = 'fk1939_has_voted';
+
+function getVoterId(){
+    let voterId = localStorage.getItem(VOTER_KEY);
+
+    if(!voterId){
+        voterId = crypto.randomUUID();
+        localStorage.setItem(VOTER_KEY, voterId);
+    }
+
+    return voterId;
+}
+
+const voterId = getVoterId();
+
+function checkVoted(){
+    const hasVoted = localStorage.getItem(VOTED_KEY) === 'true';
+
+    if(hasVoted){
+        disableVoting();
+        voteStatus.textContent = '你已经投过票了，感谢参与！';
+        return true;
+    }
+
+    return false;
+}
+
+function disableVoting(){
+    btn1939.disabled = true;
+    btnSLR.disabled = true;
+}
 
 function adjustVideoSize(){
     if(window.innerWidth <= 767){
         const imgRect = mobileImg.getBoundingClientRect();
+
         videoContainer.style.width = imgRect.width + 'px';
         videoContainer.style.height = imgRect.height + 'px';
         videoContainer.style.top = imgRect.top + 'px';
         videoContainer.style.left = imgRect.left + 'px';
     }else{
         const containerRect = imgContainer.getBoundingClientRect();
+
         videoContainer.style.width = containerRect.width + 'px';
         videoContainer.style.height = containerRect.height + 'px';
         videoContainer.style.top = 0;
@@ -106,7 +383,9 @@ function adjustVideoSize(){
 
 function stopVideo(){
     videoPlayer.pause();
+    videoPlayer.onended = null;
     videoPlayer.src = '';
+
     videoContainer.style.display = 'none';
     textDisplay.style.display = 'none';
     endingDescription.style.display = 'none';
@@ -126,39 +405,154 @@ function playVideo(src, txt, description){
     videoPlayer.controls = false;
     videoContainer.style.display = 'block';
 
-    videoPlayer.play().catch(err=>{});
+    videoPlayer.play().catch(err=>{
+        console.error('视频播放失败：',err);
+    });
+
     videoPlayer.onended = stopVideo;
 }
 
-btn1939.addEventListener('click', function(){
+async function recordEnding(type){
+    if(voteInProgress || checkVoted()){
+        return false;
+    }
+
+    voteInProgress = true;
+    disableVoting();
+
+    voteStatus.textContent = '正在提交你的投票...';
+
+    const { error } = await supabase
+        .from('fk1939_endings')
+        .insert({
+            ending_type: type,
+            voter_id: voterId
+        });
+
+    voteInProgress = false;
+
+    if(error){
+        console.error('投票提交失败：',error);
+
+        if(error.code === '23505'){
+            localStorage.setItem(VOTED_KEY, 'true');
+            disableVoting();
+            voteStatus.textContent = '你已经投过票了，不能重复选择！';
+        }else{
+            btn1939.disabled = false;
+            btnSLR.disabled = false;
+            voteStatus.textContent = '投票提交失败，请检查网络后重试。';
+        }
+
+        return false;
+    }
+
+    localStorage.setItem(VOTED_KEY, 'true');
+    disableVoting();
+
+    voteStatus.textContent = '投票成功！感谢你参与 FUCK1939。';
+
+    await loadStatistics();
+
+    return true;
+}
+
+async function loadStatistics(){
+    const types = ['freedom','sin','revenge'];
+
+    const results = await Promise.all(
+        types.map(type =>
+            supabase
+                .from('fk1939_endings')
+                .select('id', {count:'exact', head:true})
+                .eq('ending_type',type)
+        )
+    );
+
+    if(results.some(result => result.error)){
+        console.error('统计读取失败：',results);
+        statStatus.textContent = '统计数据加载失败';
+        return;
+    }
+
+    const freedom = results[0].count || 0;
+    const sin = results[1].count || 0;
+    const revenge = results[2].count || 0;
+
+    const total = freedom + sin + revenge;
+
+    totalCount.textContent = total;
+
+    freedomCount.textContent = freedom;
+    sinCount.textContent = sin;
+    revengeCount.textContent = revenge;
+
+    const freedomP = total ? freedom / total * 100 : 0;
+    const sinP = total ? sin / total * 100 : 0;
+    const revengeP = total ? revenge / total * 100 : 0;
+
+    freedomPercent.textContent = freedomP.toFixed(1);
+    sinPercent.textContent = sinP.toFixed(1);
+    revengePercent.textContent = revengeP.toFixed(1);
+
+    freedomBar.style.width = freedomP + '%';
+    sinBar.style.width = sinP + '%';
+    revengeBar.style.width = revengeP + '%';
+
+    statStatus.textContent = '统计数据已更新 · 每5秒自动刷新';
+}
+
+btn1939.addEventListener('click', async function(){
+    if(voteInProgress || checkVoted()) return;
+
+    const success = await recordEnding('freedom');
+    if(!success) return;
+
     playVideo(
         'die1939.mp4',
         '结局：脱离苦海',
-        '你选择碾死了冰岛人，卡兹玩家解放了'
+        '脱离苦海结局：你选择碾死了冰岛人，卡兹玩家解放了'
     );
 });
 
-btnSLR.addEventListener('click', function(){
+btnSLR.addEventListener('click', async function(){
+    if(voteInProgress || checkVoted()) return;
+
+    const success = await recordEnding('sin');
+    if(!success) return;
+
     playVideo(
         'dieman.mp4',
         '结局：罪恶滔天',
-        '你沉迷于卡兹，为了能让游戏活下来你选择碾死无辜路人'
+        '罪恶滔天结局：你沉迷于卡兹，为了能让游戏活下来你选择碾死无辜路人'
     );
 });
 
-imgContainer.addEventListener('click', function(){
+imgContainer.addEventListener('click', async function(){
+    if(voteInProgress || checkVoted()) return;
+
     imgClickCount++;
+
     if(imgClickCount >= imgNeedClick){
+        const success = await recordEnding('revenge');
+        if(!success) return;
+
         playVideo(
             'fk1939.mp4',
             '结局：来日再会',
-            '你发现这俩狗策划做的畜牲事直接碾死不足以息民愤，你觉得鞭尸'
+            '来日再会结局：你发现这俩狗策划做的畜牲事直接碾死不足以息民愤，你觉得鞭尸'
         );
+
         imgClickCount = 0;
     }
 });
 
-window.addEventListener('resize', adjustVideoSize);
+window.addEventListener('resize',adjustVideoSize);
+
+checkVoted();
+loadStatistics();
+
+setInterval(loadStatistics,5000);
 </script>
 
 </body>
