@@ -29,7 +29,6 @@ body{min-height:100vh;position:relative;display:flex;flex-direction:column;align
 .video-container video{width:100%;height:100%;object-fit:cover;outline:none;}
 .statistics{display:none;width:90%;max-width:450px;margin-top:20px;color:#333;}
 .statistics h3{text-align:center;font-size:19px;margin-bottom:15px;}
-.stat-total{text-align:center;font-size:16px;margin-bottom:15px;}
 .stat-item{margin-bottom:15px;}
 .stat-label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px;}
 .stat-bar{width:100%;height:9px;background:#eee;border-radius:10px;overflow:hidden;}
@@ -62,8 +61,7 @@ body{min-height:100vh;position:relative;display:flex;flex-direction:column;align
 <div class="ending-description" id="endingDescription"></div>
 
 <div class="statistics" id="statistics">
-<h3>FUCK1939 结局统计</h3>
-<div class="stat-total">总投票人数：<strong id="totalCount">0</strong> 人</div>
+<h3>选择统计</h3>
 
 <div class="stat-item">
 <div class="stat-label">
@@ -116,7 +114,6 @@ const videoPlayer=document.getElementById('videoPlayer');
 const imgContainer=document.getElementById('imgContainer');
 const mobileImg=document.querySelector('.mobile-img');
 const statistics=document.getElementById('statistics');
-const totalCount=document.getElementById('totalCount');
 const freedomCount=document.getElementById('freedomCount');
 const sinCount=document.getElementById('sinCount');
 const revengeCount=document.getElementById('revengeCount');
@@ -163,7 +160,7 @@ loadStatistics();
 function checkVoted(){
 if(localStorage.getItem(VOTED_KEY)==='true'){
 disableVoting();
-voteStatus.textContent='你已经投过票了，感谢参与！';
+voteStatus.textContent='你已经参与过了';
 showStatistics();
 return true;
 }
@@ -227,7 +224,7 @@ voter_id:voterId
 if(error){
 if(error.code==='23505'){
 localStorage.setItem(VOTED_KEY,'true');
-voteStatus.textContent='你已经投过票了，不能重复选择！';
+voteStatus.textContent='你已经参与过了';
 showStatistics();
 }else{
 voteStatus.textContent='投票提交失败：'+error.message;
@@ -282,7 +279,6 @@ const sin=results[1].count||0;
 const revenge=results[2].count||0;
 const total=freedom+sin+revenge;
 
-totalCount.textContent=total;
 freedomCount.textContent=freedom;
 sinCount.textContent=sin;
 revengeCount.textContent=revenge;
