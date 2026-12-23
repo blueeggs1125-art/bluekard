@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FUCK1939</title>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 
@@ -72,11 +71,6 @@ body{
     color:white;
     border:none;
     border-radius:4px;
-    transition:background-color 0.3s;
-}
-
-.btn:hover{
-    background-color:#0056b3;
 }
 
 .btn:disabled{
@@ -116,10 +110,6 @@ body{
     text-decoration:none;
 }
 
-.footer-text a:hover{
-    text-decoration:underline;
-}
-
 .video-container{
     position:absolute;
     top:0;
@@ -138,12 +128,10 @@ body{
 }
 
 .statistics{
+    display:none;
     width:90%;
     max-width:450px;
     margin-top:20px;
-    padding:18px;
-    border:1px solid #ddd;
-    border-radius:8px;
     color:#333;
 }
 
@@ -181,7 +169,6 @@ body{
 .stat-fill{
     height:100%;
     width:0%;
-    border-radius:10px;
     transition:width 0.4s;
 }
 
@@ -193,7 +180,7 @@ body{
     text-align:center;
     color:#888;
     font-size:12px;
-    margin-top:15px;
+    margin-top:12px;
 }
 
 .vote-status{
@@ -228,21 +215,17 @@ body{
     <div class="text-display" id="textDisplay"></div>
     <div class="ending-description" id="endingDescription"></div>
 
-    <div class="statistics">
+    <div class="statistics" id="statistics">
         <h3>FUCK1939 结局统计</h3>
 
         <div class="stat-total">
-            总投票人数：
-            <strong id="totalCount">0</strong>
+            总投票人数：<strong id="totalCount">0</strong> 人
         </div>
 
         <div class="stat-item">
             <div class="stat-label">
                 <span>脱离苦海</span>
-                <span>
-                    <strong id="freedomCount">0</strong> 票
-                    (<span id="freedomPercent">0</span>%)
-                </span>
+                <span><strong id="freedomCount">0</strong> 人（<span id="freedomPercent">0</span>%）</span>
             </div>
             <div class="stat-bar">
                 <div class="stat-fill freedom-fill" id="freedomBar"></div>
@@ -252,10 +235,7 @@ body{
         <div class="stat-item">
             <div class="stat-label">
                 <span>罪恶滔天</span>
-                <span>
-                    <strong id="sinCount">0</strong> 票
-                    (<span id="sinPercent">0</span>%)
-                </span>
+                <span><strong id="sinCount">0</strong> 人（<span id="sinPercent">0</span>%）</span>
             </div>
             <div class="stat-bar">
                 <div class="stat-fill sin-fill" id="sinBar"></div>
@@ -265,10 +245,7 @@ body{
         <div class="stat-item">
             <div class="stat-label">
                 <span>来日再会</span>
-                <span>
-                    <strong id="revengeCount">0</strong> 票
-                    (<span id="revengePercent">0</span>%)
-                </span>
+                <span><strong id="revengeCount">0</strong> 人（<span id="revengePercent">0</span>%）</span>
             </div>
             <div class="stat-bar">
                 <div class="stat-fill revenge-fill" id="revengeBar"></div>
@@ -286,16 +263,9 @@ body{
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 const SUPABASE_URL = 'https://fyimdcysosuhwguizroi.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_hOSkyDqH5Jf_0_dGElWzyA_gz4wHUYk';
-
-const supabase = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
 
 const btn1939 = document.getElementById('btn1939');
 const btnSLR = document.getElementById('btnSLR');
@@ -309,6 +279,7 @@ const videoPlayer = document.getElementById('videoPlayer');
 const imgContainer = document.getElementById('imgContainer');
 const mobileImg = document.querySelector('.mobile-img');
 
+const statistics = document.getElementById('statistics');
 const totalCount = document.getElementById('totalCount');
 
 const freedomCount = document.getElementById('freedomCount');
@@ -326,10 +297,12 @@ const revengeBar = document.getElementById('revengeBar');
 const voteStatus = document.getElementById('voteStatus');
 const statStatus = document.getElementById('statStatus');
 
+let supabase = null;
 let imgClickCount = 0;
-const imgNeedClick = 3;
 let voteInProgress = false;
+let statisticsVisible = false;
 
+const imgNeedClick = 3;
 const VOTER_KEY = 'fk1939_voter_id';
 const VOTED_KEY = 'fk1939_has_voted';
 
@@ -338,7 +311,7 @@ function getVoterId(){
 
     if(!voterId){
         voterId = crypto.randomUUID();
-        localStorage.setItem(VOTER_KEY, voterId);
+        localStorage.setItem(VOTER_KEY,voterId);
     }
 
     return voterId;
@@ -346,12 +319,19 @@ function getVoterId(){
 
 const voterId = getVoterId();
 
+function showStatistics(){
+    statisticsVisible = true;
+    statistics.style.display = 'block';
+    loadStatistics();
+}
+
 function checkVoted(){
     const hasVoted = localStorage.getItem(VOTED_KEY) === 'true';
 
     if(hasVoted){
         disableVoting();
         voteStatus.textContent = '你已经投过票了，感谢参与！';
+        showStatistics();
         return true;
     }
 
@@ -376,8 +356,8 @@ function adjustVideoSize(){
 
         videoContainer.style.width = containerRect.width + 'px';
         videoContainer.style.height = containerRect.height + 'px';
-        videoContainer.style.top = 0;
-        videoContainer.style.left = 0;
+        videoContainer.style.top = '0px';
+        videoContainer.style.left = '0px';
     }
 }
 
@@ -391,7 +371,7 @@ function stopVideo(){
     endingDescription.style.display = 'none';
 }
 
-function playVideo(src, txt, description){
+function playVideo(src,txt,description){
     stopVideo();
     adjustVideoSize();
 
@@ -405,8 +385,8 @@ function playVideo(src, txt, description){
     videoPlayer.controls = false;
     videoContainer.style.display = 'block';
 
-    videoPlayer.play().catch(err=>{
-        console.error('视频播放失败：',err);
+    videoPlayer.play().catch(()=>{
+        videoPlayer.controls = true;
     });
 
     videoPlayer.onended = stopVideo;
@@ -419,90 +399,108 @@ async function recordEnding(type){
 
     voteInProgress = true;
     disableVoting();
-
     voteStatus.textContent = '正在提交你的投票...';
 
-    const { error } = await supabase
-        .from('fk1939_endings')
-        .insert({
-            ending_type: type,
-            voter_id: voterId
-        });
+    try{
+        const {error} = await supabase
+            .from('fk1939_endings')
+            .insert({
+                ending_type:type,
+                voter_id:voterId
+            });
 
-    voteInProgress = false;
+        if(error){
+            if(error.code === '23505'){
+                localStorage.setItem(VOTED_KEY,'true');
+                voteStatus.textContent = '你已经投过票了，不能重复选择！';
+                showStatistics();
+            }else{
+                voteStatus.textContent = '投票提交失败：' + error.message;
+                btn1939.disabled = false;
+                btnSLR.disabled = false;
+            }
 
-    if(error){
-        console.error('投票提交失败：',error);
-
-        if(error.code === '23505'){
-            localStorage.setItem(VOTED_KEY, 'true');
-            disableVoting();
-            voteStatus.textContent = '你已经投过票了，不能重复选择！';
-        }else{
-            btn1939.disabled = false;
-            btnSLR.disabled = false;
-            voteStatus.textContent = '投票提交失败，请检查网络后重试。';
+            return false;
         }
 
+        localStorage.setItem(VOTED_KEY,'true');
+        disableVoting();
+
+        voteStatus.textContent = '投票成功！感谢你参与 FUCK1939。';
+
+        showStatistics();
+
+        return true;
+
+    }catch(error){
+        voteStatus.textContent = '投票失败：' + error.message;
+        btn1939.disabled = false;
+        btnSLR.disabled = false;
         return false;
+
+    }finally{
+        voteInProgress = false;
     }
-
-    localStorage.setItem(VOTED_KEY, 'true');
-    disableVoting();
-
-    voteStatus.textContent = '投票成功！感谢你参与 FUCK1939。';
-
-    await loadStatistics();
-
-    return true;
 }
 
 async function loadStatistics(){
-    const types = ['freedom','sin','revenge'];
-
-    const results = await Promise.all(
-        types.map(type =>
-            supabase
-                .from('fk1939_endings')
-                .select('id', {count:'exact', head:true})
-                .eq('ending_type',type)
-        )
-    );
-
-    if(results.some(result => result.error)){
-        console.error('统计读取失败：',results);
-        statStatus.textContent = '统计数据加载失败';
+    if(!statisticsVisible || !supabase){
         return;
     }
 
-    const freedom = results[0].count || 0;
-    const sin = results[1].count || 0;
-    const revenge = results[2].count || 0;
+    statStatus.textContent = '正在更新统计数据...';
 
-    const total = freedom + sin + revenge;
+    try{
+        const types = ['freedom','sin','revenge'];
 
-    totalCount.textContent = total;
+        const results = await Promise.all(
+            types.map(type =>
+                supabase
+                    .from('fk1939_endings')
+                    .select('id',{count:'exact',head:true})
+                    .eq('ending_type',type)
+            )
+        );
 
-    freedomCount.textContent = freedom;
-    sinCount.textContent = sin;
-    revengeCount.textContent = revenge;
+        const failed = results.find(result=>result.error);
 
-    const freedomP = total ? freedom / total * 100 : 0;
-    const sinP = total ? sin / total * 100 : 0;
-    const revengeP = total ? revenge / total * 100 : 0;
+        if(failed){
+            statStatus.textContent = '统计读取失败：' + failed.error.message;
+            return;
+        }
 
-    freedomPercent.textContent = freedomP.toFixed(1);
-    sinPercent.textContent = sinP.toFixed(1);
-    revengePercent.textContent = revengeP.toFixed(1);
+        const freedom = results[0].count || 0;
+        const sin = results[1].count || 0;
+        const revenge = results[2].count || 0;
 
-    freedomBar.style.width = freedomP + '%';
-    sinBar.style.width = sinP + '%';
-    revengeBar.style.width = revengeP + '%';
+        const total = freedom + sin + revenge;
 
-    statStatus.textContent = '统计数据已更新 · 每5秒自动刷新';
+        totalCount.textContent = total;
+
+        freedomCount.textContent = freedom;
+        sinCount.textContent = sin;
+        revengeCount.textContent = revenge;
+
+        const freedomP = total ? freedom / total * 100 : 0;
+        const sinP = total ? sin / total * 100 : 0;
+        const revengeP = total ? revenge / total * 100 : 0;
+
+        freedomPercent.textContent = freedomP.toFixed(1);
+        sinPercent.textContent = sinP.toFixed(1);
+        revengePercent.textContent = revengeP.toFixed(1);
+
+        freedomBar.style.width = freedomP + '%';
+        sinBar.style.width = sinP + '%';
+        revengeBar.style.width = revengeP + '%';
+
+        statStatus.textContent = '统计数据已更新 · 每5秒自动刷新';
+
+    }catch(error){
+        statStatus.textContent = '统计读取失败：' + error.message;
+    }
 }
 
-btn1939.addEventListener('click', async function(){
+btn1939.addEventListener('click',async function(){
     if(voteInProgress || checkVoted()) return;
 
     const success = await recordEnding('freedom');
@@ -515,7 +513,7 @@ btn1939.addEventListener('click', async function(){
     );
 });
 
-btnSLR.addEventListener('click', async function(){
+btnSLR.addEventListener('click',async function(){
     if(voteInProgress || checkVoted()) return;
 
     const success = await recordEnding('sin');
@@ -528,7 +526,7 @@ btnSLR.addEventListener('click', async function(){
     );
 });
 
-imgContainer.addEventListener('click', async function(){
+imgContainer.addEventListener('click',async function(){
     if(voteInProgress || checkVoted()) return;
 
     imgClickCount++;
@@ -549,10 +547,42 @@ imgContainer.addEventListener('click', async function(){
 
 window.addEventListener('resize',adjustVideoSize);
 
-checkVoted();
-loadStatistics();
+function loadSupabase(){
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/@supabase/supabase-js@2';
 
-setInterval(loadStatistics,5000);
+    script.onload = function(){
+        if(!window.supabase){
+            statStatus.textContent = 'Supabase SDK 加载失败';
+            return;
+        }
+
+        try{
+            supabase = window.supabase.createClient(
+                SUPABASE_URL,
+                SUPABASE_KEY
+            );
+
+            checkVoted();
+        }catch(error){
+            statStatus.textContent = 'Supabase 初始化失败：' + error.message;
+        }
+    };
+
+    script.onerror = function(){
+        statStatus.textContent = 'Supabase CDN 连接失败，请检查网络';
+    };
+
+    document.head.appendChild(script);
+}
+
+loadSupabase();
+
+setInterval(function(){
+    if(statisticsVisible){
+        loadStatistics();
+    }
+},5000);
 </script>
 
 </body>
